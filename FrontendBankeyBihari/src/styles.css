@@ -1,0 +1,51 @@
+/* You can add global styles to this file, and also import other style files */
+
+
+
+/* :root {
+  --primary: #1a2634;
+  --primary-light: #243447;
+  --accent: #c59d5f;
+  --accent-dark: #a67f44;
+  --bg-light: #f4f6f8;
+  --text-dark: #1f2933;
+  --text-muted: #5f6c7b;
+  --white: #ffffff;
+  --border: #dce2e8;
+  --danger: #dc2626;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+  line-height: 1.6;
+} */
+
+
+:root {
+  --primary: #1a2838;        /* Deep Navy (text, headings, navbar) */
+  --surface: #ffffff;        /* Pure White Cards */
+  --bg-light: #f8f6f2;       /* Warm Architectural Cream */
+  --bg-alt: #f0ece4;         /* Soft Warm Stone (alternating sections) */
+  --accent: #c59d5f;         /* Warm Architectural Gold */
+  --accent-dark: #a67f43;    /* Deeper Gold for hover/links */
+  --white: #ffffff;
+  --text-main: #1e293b;      /* Dark Slate for body text */
+  --text-muted: #64748b;     /* Soft Gray for subtitles */
+  --border: #e2dcd0;         /* Subtle Warm Border */
+  --danger: #dc2626;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-main);
+  margin: 0;
+}

@@ -1,0 +1,517 @@
+
+<header class="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo-wrap">
+      <img src="/logo.jpg" alt="Bankey Bihari Architects Logo" class="nav-logo" />
+      <span class="logo">BANKEY BIHARI <span>ARCHITECTS</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#team">Co-Founders</a>
+    </nav>
+  </div>
+</header>
+
+ <section id="home" class="hero">
+
+ <div class="hero-slides">
+    <div class="hero-slide slide-1"></div>
+    <div class="hero-slide slide-2"></div>
+    <div class="hero-slide slide-3"></div>
+    <div class="hero-slide slide-4"></div>
+    <div class="hero-slide slide-5"></div>
+    <div class="hero-slide slide-6"></div>
+    <div class="hero-slide slide-7"></div>
+    <div class="hero-slide slide-8"></div>
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Architects of <span>Iconic Landmarks</span></h1>
+    <p>
+      Architecture • Interior Design • Vastu Consultancy • Construction • Real Estate.
+      Innovative, sustainable, and budget-friendly solutions based in Narela, Delhi.
+    </p>
+    <div class="hero-btns">
+      <a href="https://www.instagram.com/bankeybihariarchitects/" target="_blank" class="btn-outline">
+        View Instagram
+      </a>
+    </div>
+  </div>
+</section> 
+
+
+
+<section id="about" class="section bg-white">
+  <div class="section-title">
+    <h2>About Bankey Bihari Architects</h2>
+    <p>Innovative, Sustainable, and Budget-Friendly Solutions for Your Dream Spaces</p>
+  </div>
+  <div class="about-grid">
+    <div class="card">
+      <h3>Who We Are</h3>
+      <p>
+        Based in Narela, Delhi-40, we deliver comprehensive services including Architecture,
+        Interior Designing, Vastu Consultancy, Construction, and Real Estate. Whether you
+        are building a new home or redesigning an office, we blend modern innovation with
+        practical, cost-effective execution.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Why Choose Us</h3>
+      <p>
+        We focus on budget-friendly, eco-conscious designs without compromising quality or style.
+        While rooted in Delhi, our expertise spans across <strong>Jharkhand, Haryana, Rajasthan,
+        and Bihar</strong>—adapting to diverse regional styles and client needs.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- Services -->
+<section id="services" class="section">
+  <div class="section-title">
+    <h2>Our Services</h2>
+    <p>Comprehensive architectural, interior, Vastu, construction, and real estate solutions.</p>
+  </div>
+
+  <div class="grid services-grid">
+    <div class="card service-card">
+      <h3>2D Floor Plans &amp; Vastu</h3>
+      <p>Traditional Vastu principles blended with modern design for harmony, light, and space efficiency.</p>
+      <a href="#visit-office" class="service-btn">Enquire Now &rarr;</a>
+    </div>
+
+    <div class="card service-card">
+      <h3>3D Exterior Elevation</h3>
+      <p>Photorealistic daylight and night-view 3D facade renders before construction starts.</p>
+      <a href="#visit-office" class="service-btn">Enquire Now &rarr;</a>
+    </div>
+
+    <div class="card service-card">
+      <h3>Structural Engineering</h3>
+      <p>Safe RCC structural designs, foundation layouts, and reinforcement drawings.</p>
+      <a href="#visit-office" class="service-btn">Enquire Now &rarr;</a>
+    </div>
+
+    <div class="card service-card">
+      <h3>Interior Design</h3>
+      <p>Modern kitchens, false ceilings, lighting plans, and custom furniture layouts.</p>
+      <a href="#visit-office" class="service-btn">Enquire Now &rarr;</a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Projects Showcase -->
+<section id="projects" class="section bg-white">
+  <div class="section-title">
+    <h2>Our Completed Projects</h2>
+    <p>Explore our residential, commercial, interior, plotting, and working drawing portfolio.</p>
+  </div>
+
+  
+  <div class="projects-list">
+    <span>• Biryani Mahal, Samastipur (Bihar)</span>
+    <span>• Sagar Realtech, Kundli (Haryana)</span>
+    <span>• Bansal House, Narela (Delhi)</span>
+    <span>• Chandra Kothi Design, Daltonganj (Jharkhand)</span>
+    <span>• Amit Rana Residence, Alipur (Delhi)</span>
+    <span>• AJ Villa, Chhatarpur (Jharkhand)</span>
+    <span>• Small Residence (Delhi)</span>
+    <span>• Jai Ram Residence (Ranchi)</span>
+  </div>
+
+
+
+
+<!-- Dynamic Projects Grid -->
+  <div class="projects-grid">
+    @for (project of projects; track project.image) {
+      <div class="project-card" (click)="openProject(project)">
+        <div class="project-img-wrap">
+          <img [src]="project.image" [alt]="project.alt" />
+          <div class="project-img-overlay">
+            <span>View Details +</span>
+          </div>
+        </div>
+        <div class="project-info">
+          <span class="badge">{{ project.badge }}</span>
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.shortDesc }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Project Details Modal (Lightbox) -->
+@if (selectedProject) {
+  <div class="modal-backdrop" (click)="closeProject()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeProject()" aria-label="Close details">&times;</button>
+
+      <div class="modal-body">
+        <div class="modal-image-col">
+          <img [src]="selectedProject.image" [alt]="selectedProject.alt" />
+          <a [href]="selectedProject.image" target="_blank" rel="noopener" class="modal-full-img-link">
+            Open full-size image ↗
+          </a>
+        </div>
+
+        <div class="modal-info-col">
+          <span class="badge">{{ selectedProject.badge }}</span>
+          <h3>{{ selectedProject.title }}</h3>
+          <p class="modal-description">{{ selectedProject.fullDescription }}</p>
+
+          <div class="modal-specs">
+            <div class="spec-item">
+              <span class="spec-label">Location</span>
+              <span class="spec-value">{{ selectedProject.location }}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Area</span>
+              <span class="spec-value">{{ selectedProject.area }}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Year</span>
+              <span class="spec-value">{{ selectedProject.year }}</span>
+            </div>
+          </div>
+
+          <div class="modal-scope">
+            <span class="spec-label">Scope of Work</span>
+            <div class="scope-tags">
+              @for (item of selectedProject.scope; track item) {
+                <span class="scope-tag">{{ item }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <a href="https://wa.me/919643432121" target="_blank" rel="noopener" class="btn-hub-gold">
+              💬 Inquire on WhatsApp
+            </a>
+            <button class="btn-hub-outline" (click)="closeProject()">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+
+<!-- Co-Founders -->
+<section id="team" class="section bg-white">
+  <div class="section-title">
+    <h2>Our Co-Founders</h2>
+  </div>
+  <div class="grid team-grid">
+    <div class="card team-card">
+      <img src="/lakshay.jpg" alt="Ar. Lakshay Bansal" class="team-photo" />
+      <h3>Ar. Lakshay Bansal</h3>
+      <p class="role">Co-Founder & Architect</p>
+      <p class="bio">
+        Bachelor of Architecture specializing in interior design, architecture, Vastu consultancy,
+        construction, and real estate across residential and commercial projects.
+      </p>
+      <a href="tel:+919643432121" class="phone-link">📞 +91 96434 32121</a>
+    </div>
+
+    <div class="card team-card">
+      <img src="/anand.jpg" alt="Ar. Anand Kumar" class="team-photo" />
+      <h3>Ar. Anand Kumar</h3>
+      <p class="role">Co-Founder & Principal Architect</p>
+      <p class="bio">
+        Bachelor of Architecture focused on sustainable, cost-effective spatial design,
+        integrating form with function across residential, commercial, and interior projects.
+      </p>
+      <a href="tel:+918168444865" class="phone-link">📞 +91 81684 44865</a>
+    </div>
+  </div>
+</section>
+
+<!-- YouTube Channel Showcase -->
+<section id="videos" class="section-band bg-videos">
+  <div class="section-title">
+    <h2>Project Walkthroughs</h2>
+    <p>Watch our latest 3D designs, elevation renders, and site updates on YouTube.</p>
+  </div>
+  <div class="yt-card">
+    <h3>Subscribe to Bankey Bihari Architects</h3>
+    <p>Explore our architectural walkthroughs and ongoing projects across Delhi, Haryana, Rajasthan, Jharkhand, and Bihar.</p>
+    <a
+      href="https://youtube.com/@bankeybihariarchitects?si=imAF1cWSlgoqu8PU"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-yt">
+      ▶ Visit YouTube Channel
+    </a>
+  </div>
+</section>
+
+<!-- Client Reviews Section -->
+<section id="reviews" class="reviews-blueprint-section">
+  <div class="reviews-header">
+    <h2>WORDS OF TRUST</h2>
+    <p class="reviews-subtitle">Trusted by homeowners and businesses across Delhi NCR</p>
+    <div class="office-divider">
+      <span class="divider-line"></span>
+      <span class="divider-compass">★</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- Overall Google Rating Badge -->
+    <div class="google-rating-pill">
+      <span class="rating-score">5.0</span>
+      <span class="rating-stars">★★★★★</span>
+      <span class="rating-meta">Based on Google Reviews</span>
+    </div>
+  </div>
+
+  <!-- 3-Column Reviews Grid (6 Real Featured Reviews) -->
+  <div class="reviews-grid">
+
+    <article class="review-card">
+      <div class="review-card-top">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-source">Google</span>
+      </div>
+      <p class="review-text">
+        “Excellent service received in the production of drawings for home extension. Highly professional, listened to our requirements, various design solutions offered, very effective communication with planning department, kept us informed at every stage. Highly recommended!”
+      </p>
+      <div class="review-author">
+        <div class="author-avatar">N</div>
+        <div>
+          <h4>Neha Bansal</h4>
+          <span>Google Review • Local Guide</span>
+        </div>
+      </div>
+    </article>
+
+
+    <article class="review-card">
+      <div class="review-card-top">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-source">Google</span>
+      </div>
+      <p class="review-text">
+        “Lakshay, Anand and team are very helpful, knowledgeable and experienced. They provide accurate solutions and fantastic designs which are practical as well as Vastu oriented. I would definitely recommend them for all your architectural and interior requirements.”
+      </p>
+      <div class="review-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <h4>Abhishek Gaur</h4>
+          <span>Google Review • Local Guide</span>
+        </div>
+      </div>
+    </article>
+
+
+    <article class="review-card">
+      <div class="review-card-top">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-source">Google</span>
+      </div>
+      <p class="review-text">
+        “Brilliant architectural design by Bankey Bihari Architects. They design a home that's modern, Vastu-friendly and within budget. The 3D and 2D designs strike a beautiful balance between functionality and aesthetics.”
+      </p>
+      <div class="review-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <h4>Sonali Kumari</h4>
+          <span>Google Review • Local Guide</span>
+        </div>
+      </div>
+    </article>
+
+    
+    <article class="review-card">
+      <div class="review-card-top">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-source">Google</span>
+      </div>
+      <p class="review-text">
+        “Really professional people with great and unique ideas and designs for homes and other architectural structures. Had a really nice experience with the consultation and intriguing interior designs are provided.”
+      </p>
+      <div class="review-author">
+        <div class="author-avatar">T</div>
+        <div>
+          <h4>Tanya Singh</h4>
+          <span>Google Review • Local Guide</span>
+        </div>
+      </div>
+    </article>
+
+
+    <article class="review-card">
+      <div class="review-card-top">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-source">Google</span>
+      </div>
+      <p class="review-text">
+        “Very professional architects with great knowledge and ideas. Their designs are modern, practical, and aesthetically pleasing. Highly recommend.”
+      </p>
+      <div class="review-author">
+        <div class="author-avatar">P</div>
+        <div>
+          <h4>Prerna Goyal</h4>
+          <span>Google Review • Local Guide</span>
+        </div>
+      </div>
+    </article>
+
+   
+    <article class="review-card">
+      <div class="review-card-top">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-source">Google</span>
+      </div>
+      <p class="review-text">
+        “Wonderful company for any 3D design and 2D design of residential and commercial buildings. Excellent service and wonderful experience.”
+      </p>
+      <div class="review-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <h4>Ashish Kumar</h4>
+          <span>Google Review • Local Guide</span>
+        </div>
+      </div>
+    </article>
+  </div>
+
+ 
+  <div class="reviews-cta">
+    <a
+      href="https://maps.app.goo.gl/TZjrBRj8aXCxgwki8?g_st=am"
+      target="_blank"
+      rel="noopener"
+      class="btn-hub-gold">
+      ⭐ Read All Reviews on Google
+    </a>
+    <a
+      href="https://maps.app.goo.gl/TZjrBRj8aXCxgwki8?g_st=am"
+      target="_blank"
+      rel="noopener"
+      class="btn-hub-outline">
+      ✍️ Write a Review
+    </a>
+  </div>
+</section>
+
+
+<!-- Visit Our Office-->
+<section id="visit-office" class="office-blueprint-section">
+  <div class="office-header">
+    <h2>CONNECT WITH US</h2>
+    <p class="office-subtitle">Headquarters &amp; Design Studio — Step into our space where blueprints come to life</p>
+    <div class="office-divider">
+      <span class="divider-line"></span>
+      <span class="divider-compass">📐</span>
+      <span class="divider-line"></span>
+    </div>
+  </div>
+
+  <div class="office-blueprint-grid">
+    <!-- Left Card: Studio Contact Card -->
+    <div class="studio-card">
+      <div class="studio-card-header">
+        <h3>Bankey Bihari Architects</h3>
+        <span class="studio-tagline">📍Corporate Office &amp; Creative Studio</span>
+      </div>
+
+      <ul class="studio-info-list">
+        <li>
+          <span class="info-icon"></span>
+          <span><strong>Head Office:</strong> House no 1110, Gali No. 10, near SSK School, Sanjay Colony, Narela, Delhi, 110040</span>
+        </li>
+        <li>
+          <span class="info-icon"></span>
+          <span><strong>Working Hours:</strong> Mon – Sun: 10:00 AM – 7:00 PM</span>
+        </li>
+        <li>
+          <span class="info-icon"></span>
+          <span>
+            <strong>Principal Architect Consultation:</strong>
+            <a href="tel:+919643432121">+91 96434 32121</a> /
+            <a href="tel:+918168444865">+91 81684 44865</a>
+          </span>
+        </li>
+        <li>
+          <span class="info-icon"></span>
+          <span>
+            <strong>WhatsApp Studio Line:</strong>
+            <a href="https://wa.me/919643432121" target="_blank" rel="noopener">+91 96434 32121</a> /
+            <a href="https://wa.me/918168444865" target="_blank" rel="noopener">+91 81684 44865</a>
+          </span>
+        </li>
+        <li>
+          <span class="info-icon"></span>
+          <span><strong>Project Inquiries:</strong> <a href="mailto:bankeybihariarchitects@gmail.com">bankeybihariarchitects&#64;gmail.com</a></span>
+        </li>
+      </ul>
+
+      <div class="studio-hub">
+        <p class="hub-title">Quick Connect Hub</p>
+        <div class="hub-buttons">
+          <a href="tel:+919643432121" class="btn-hub-gold"> Call Studio</a>
+          <a href="tel:+918168444865" class="btn-hub-gold"> Call Alternate</a>
+          <a href="https://wa.me/918168444865" target="_blank" rel="noopener" class="btn-hub-light"> WhatsApp</a>
+          <a href="https://maps.app.goo.gl/TZjrBRj8aXCxgwki8?g_st=am" target="_blank" rel="noopener" class="btn-hub-outline">Get Directions</a>
+        </div>
+        <div class="studio-badge">
+          ✔ On-Site Consultations Available • Visits by Appointment
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Card: Framed Architectural Map -->
+    <div class="map-frame-wrapper">
+      <!-- Floating Top Info Bar -->
+      <div class="map-floating-card">
+        <span class="map-title">Bankey Bihari Architects • Delhi Studio</span>
+        <span class="map-rating">5.0 ★ <span>(Reviews)</span></span>
+      </div>
+
+      <!-- Gold Corner Brackets -->
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+
+      <!-- Embedded Google Map -->
+      <div class="map-inner">
+        <iframe
+          title="Bankey Bihari Architects Location"
+          src="https://maps.google.com/maps?q=Bankey+Bihari+Architects,+House+no+1110,+Gali+No.+10,+Sanjay+Colony,+Narela,+Delhi,+110040&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- Floating Bottom Button -->
+      <a
+        href="https://maps.app.goo.gl/TZjrBRj8aXCxgwki8?g_st=am"
+        target="_blank"
+        rel="noopener"
+        class="map-open-btn">
+        🗺️ Open in Google Maps
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>
+    &copy; 2026 Bankey Bihari Architects | Narela, Delhi - 40 |
+    <a href="mailto:bankeybihariarchitects@gmail.com">bankeybihariarchitects@gmail.com</a>
+  </p>
+</footer>
